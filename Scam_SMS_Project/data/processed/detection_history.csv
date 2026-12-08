@@ -1,0 +1,16 @@
+﻿timestamp,text,predicted_label,confidence,model,verified_label
+2026-11-14 13:56:04,"Earn ₱5,000 daily! Work from home. Register now and get instant income. Copy message",1,88.56,Logistic Regression,
+2026-11-14 13:56:32,Good morning! Our class will start at 8:00 AM tomorrow. Please bring your notebook.,0,90.88,Logistic Regression,
+2026-11-14 14:13:01,i love you,1,52.29,Logistic Regression,
+2026-11-14 14:16:14,i love you,0,52.12,Naive Bayes,
+2026-11-26 23:59:44,i love you,0,52.12,Naive Bayes,
+2026-11-27 00:00:05,i love you,1,52.29,Logistic Regression,
+2026-11-27 09:46:27,"Earn ₱5,000 daily! Work from home. Register now and get instant income. Copy message",1,88.56,Logistic Regression,
+2026-12-08 22:05:55,"Makakuha ng 200% bonus sa araw-araw na deposito
+g1b68jh.bid",1,72.97,Logistic Regression,
+2026-12-08 22:07:02,"09934248663 Received P800.00 GCash Bonus!
+Valid for 15 minutes only.
+Huwag palampasin ang Jackpot mo https://bit.ly/4jrXMHB",1,64.26,Logistic Regression,
+2026-12-08 22:07:10,"09934248663 Received P800.00 GCash Bonus!
+Valid for 15 minutes only.
+Huwag palampasin ang Jackpot mo https://bit.ly/4jrXMHB",1,64.26,Logistic Regression,

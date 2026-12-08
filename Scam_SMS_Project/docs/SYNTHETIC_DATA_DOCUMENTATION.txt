@@ -1,0 +1,33 @@
+SYNTHETIC LEGITIMATE SMS DATASET
+
+Project: Philippine Scam SMS Detection System
+
+Source: ChatGPT-assisted synthetic generation
+Total records: 100
+Label: 0 = Legitimate
+
+Languages:
+- English
+- Filipino
+- Taglish
+
+Categories:
+- School
+- Friends
+- Family
+- Work
+- Food
+- Appointments
+- Hobbies
+- Community
+- Travel
+- Filipino and Taglish
+
+IMPORTANT:
+These messages are artificially generated examples.
+They are not actual collected SMS messages.
+
+The dataset is intended for academic training experiments.
+Synthetic data may not represent real-world SMS behavior.
+Model performance should be evaluated separately using
+unseen, independently collected messages.

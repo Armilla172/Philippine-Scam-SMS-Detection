@@ -1,0 +1,8 @@
+text,label,confidence,timestamp,source
+i love you,1,99.01471104337564,2026-11-13 20:55:29.079378,user_collected
+See you at school tomorrow,1,98.00347246169976,2026-11-13 20:57:18.799322,user_collected
+See you at school tomorrow,1,98.00347246169976,2026-11-13 20:57:35.251424,user_collected
+See you at school tomorrow,1,97.69039450325322,2026-11-13 21:00:49.197512,user_collected
+I love you,1,96.51369846210316,2026-11-13 21:03:49.517455,
+See you at school tomorrow,1,94.19691915876815,2026-11-13 21:04:13.153038,
+See you at school tomorrow,0,95.0,2026-11-13 21:11:18.933108,
