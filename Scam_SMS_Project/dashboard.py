@@ -36,13 +36,16 @@ st.set_page_config(
 DATA_FILE = Path("data/processed/combined_sms_dataset.csv")
 LR_FILE = Path("models/logistic_regression.pkl")
 NB_FILE = Path("models/naive_bayes.pkl")
+RF_FILE = Path("models/random_forest.pkl")
 RESULT_FILE = Path("models/model_comparison.csv")
 HISTORY_FILE = Path("data/processed/detection_history.csv")
 
 BLUE_PRIMARY = "#1D4ED8"
 BLUE_SECONDARY = "#38BDF8"
+BLUE_TERTIARY = "#4F46E5"
 SPAM_RED = "#DC2626"
 ACTIVE_DETECTION_MODEL = "Logistic Regression"
+COMPARED_MODELS = ("Logistic Regression", "Naive Bayes", "Random Forest")
 
 STOP_WORDS = {
     "the", "and", "for", "you", "your", "are", "this", "that", "with", "have",
@@ -84,6 +87,7 @@ def load_models() -> dict[str, object]:
     return {
         "Logistic Regression": joblib.load(LR_FILE),
         "Naive Bayes": joblib.load(NB_FILE),
+        "Random Forest": joblib.load(RF_FILE),
     }
 
 
@@ -114,7 +118,7 @@ def compute_confusion_matrices(_models: dict[str, object], dataset: pd.DataFrame
         stratify=dataset["label"],
     )
     matrices: dict[str, list[list[int]]] = {}
-    for model_name in ("Logistic Regression", "Naive Bayes"):
+    for model_name in COMPARED_MODELS:
         preds = _models[model_name].predict(x_test)
         matrices[model_name] = confusion_matrix(y_test, preds, labels=[0, 1]).tolist()
     return matrices
@@ -283,7 +287,7 @@ with st.sidebar:
 st.title(":material/shield: Philippine Scam SMS Detection System")
 st.markdown("### Machine learning-based SMS classification")
 st.caption(
-    "Detect suspicious SMS messages using Logistic Regression (selected from model comparison with Naive Bayes)."
+    "Detect suspicious SMS messages using Logistic Regression (selected from model comparison with Naive Bayes and Random Forest)."
 )
 
 # ==========================================
@@ -529,7 +533,7 @@ with tab3:
     if tab3.open:
         st.header("Machine learning model comparison")
         st.write(
-            "Compare Logistic Regression and Naive Bayes using their evaluation metrics. "
+            "Compare Logistic Regression, Naive Bayes, and Random Forest using their evaluation metrics. "
             f"**{ACTIVE_DETECTION_MODEL}** is used as the active detection model in the SMS detection tab."
         )
 
@@ -544,7 +548,7 @@ with tab3:
             display_results,
             width="stretch",
             hide_index=True,
-            alt="Evaluation metrics table comparing Logistic Regression and Naive Bayes",
+            alt="Evaluation metrics table comparing Logistic Regression, Naive Bayes, and Random Forest",
         )
 
         st.subheader("Performance comparison")
@@ -563,7 +567,7 @@ with tab3:
             color="Model",
             barmode="group",
             text_auto=".2f",
-            color_discrete_sequence=[BLUE_PRIMARY, BLUE_SECONDARY],
+            color_discrete_sequence=[BLUE_PRIMARY, BLUE_SECONDARY, BLUE_TERTIARY],
         )
         fig.update_layout(
             yaxis_title="Performance (%)",
@@ -582,12 +586,9 @@ with tab3:
         )
 
         matrices = compute_confusion_matrices(models, df)
-        col1, col2 = st.columns(2)
+        columns = st.columns(len(COMPARED_MODELS))
 
-        for column, model_name in [
-            (col1, "Logistic Regression"),
-            (col2, "Naive Bayes"),
-        ]:
+        for column, model_name in zip(columns, COMPARED_MODELS):
             with column:
                 st.markdown(f"**{model_name}**")
                 matrix = matrices[model_name]
@@ -700,5 +701,5 @@ with tab4:
 st.space("medium")
 st.caption("Philippine Scam SMS Detection System | Machine Learning Academic Project")
 st.caption(
-    f"Detection model: {ACTIVE_DETECTION_MODEL} | Compared models: Logistic Regression and Naive Bayes"
+    f"Detection model: {ACTIVE_DETECTION_MODEL} | Compared models: Logistic Regression, Naive Bayes, and Random Forest"
 )

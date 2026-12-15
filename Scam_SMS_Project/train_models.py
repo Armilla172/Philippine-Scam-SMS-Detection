@@ -8,6 +8,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.naive_bayes import MultinomialNB
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
     accuracy_score,
     precision_score,
@@ -73,6 +74,19 @@ models = {
             max_features=5000
         )),
         ("classifier", MultinomialNB())
+    ]),
+
+    "Random Forest": Pipeline([
+        ("tfidf", TfidfVectorizer(
+            lowercase=True,
+            ngram_range=(1, 2),
+            max_features=5000,
+            sublinear_tf=True
+        )),
+        ("classifier", RandomForestClassifier(
+            n_estimators=100,
+            random_state=42
+        ))
     ])
 }
 

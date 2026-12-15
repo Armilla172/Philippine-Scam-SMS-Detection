@@ -1,3 +1,4 @@
 Model,Accuracy,Precision,Recall,F1-Score
 Logistic Regression,0.975,1.0,0.95,0.9743589743589743
 Naive Bayes,0.975,1.0,0.95,0.9743589743589743
+Random Forest,0.875,1.0,0.75,0.8571428571428571
